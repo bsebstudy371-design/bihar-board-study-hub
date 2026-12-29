@@ -1,0 +1,880 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary SEO Meta Tags (Publicly Indexable) -->
+    <title>Bihar Board Study Hub | BSEB Class 9 & 10 Video Lectures, Notes & MCQ Exam</title>
+    <meta name="title" content="Bihar Board Study Hub | BSEB Class 9 & 10 Video Lectures, Notes & MCQ Exam">
+    <meta name="description" content="Complete Bihar Board (BSEB) Class 9 and Class 10 preparation portal with Video Lectures, PDF Notes, timed MCQ Exam Mode, and instant Result Scorecards.">
+    <meta name="keywords" content="Bihar Board, BSEB Class 10, BSEB Class 9, Bihar Board MCQ, Matric Exam Preparation, Vigyan Notes, Ganit, Samajik Vigyan">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Social SEO -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bihar Board Study Hub | Class 9 & 10 BSEB Portal">
+    <meta property="og:description" content="Watch Video Lectures, read PDF Notes, and practice timed MCQ Exams for Bihar Board Class 9 & 10.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .fade-in { animation: fadeIn 0.25s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media print {
+            header, footer, .no-print { display: none !important; }
+            body { background: #fff !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+    <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 gap-2">
+                <!-- Brand Logo -->
+                <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left focus:outline-none flex-shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-brand-900 text-white flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-graduation-cap text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="block font-extrabold text-brand-900 text-base sm:text-lg leading-tight tracking-tight">Bihar Board Study Hub</span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-brand-600">BSEB Class 9 & 10</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="navigate('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition">Home</button>
+                    <button onclick="navigate('videos')" data-nav="videos" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition">Video Lectures</button>
+                    <button onclick="navigate('notes')" data-nav="notes" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition">Notes & PDFs</button>
+                    <button onclick="navigate('exam')" data-nav="exam" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition">MCQ Exam Mode</button>
+                    <button onclick="navigate('history')" data-nav="history" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition">Result History</button>
+                    <button onclick="navigate('admin')" data-nav="admin" id="nav-admin-btn" class="nav-btn hidden px-3 py-2 rounded-lg text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved text-xs"></i> Admin Panel
+                    </button>
+                </nav>
+
+                <!-- Right Auth Controls -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div id="auth-logged-out" class="flex items-center gap-2">
+                        <button onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition">
+                            Login
+                        </button>
+                    </div>
+
+                    <div id="auth-logged-in" class="hidden flex items-center gap-2">
+                        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200">
+                            <span id="user-role-badge" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span id="user-display-name" class="text-xs font-semibold text-slate-700">Student</span>
+                        </div>
+                        <button onclick="logout()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition" title="Logout">
+                            <i class="fa-solid fa-right-from-bracket sm:mr-1"></i>
+                            <span class="hidden sm:inline">Logout</span>
+                        </button>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button onclick="navigate('home'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-50">Home</button>
+            <button onclick="navigate('videos'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-50">Video Lectures</button>
+            <button onclick="navigate('notes'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-50">Notes & PDFs</button>
+            <button onclick="navigate('exam'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-50">MCQ Exam Mode</button>
+            <button onclick="navigate('history'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-50">Result History</button>
+            <button onclick="navigate('admin'); toggleMobileMenu()" id="mobile-nav-admin-btn" class="hidden block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-amber-700 bg-amber-50">
+                <i class="fa-solid fa-shield-halved mr-1.5"></i> Admin Panel
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-grow">
+
+        <!-- ========== VIEW 1: PUBLIC HOME PAGE (SEO INDEXABLE) ========== -->
+        <section id="view-home" class="fade-in">
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-br from-brand-900 via-indigo-950 to-slate-900 text-white relative overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-22">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-indigo-200 text-xs font-semibold tracking-wide">
+                                <i class="fa-solid fa-star text-amber-400"></i> Bihar Board (BSEB) Class 9 & 10 Preparation
+                            </span>
+                            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                                Matric & Class 9 Exam Ki <span class="text-indigo-400">Smart Taiyari</span>
+                            </h1>
+                            <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                                Access chapter-wise Video Lectures, PDF Notes, timed <strong>MCQ Exam Mode</strong>, and instant <strong>Result Scorecards</strong> based on the official Bihar Board 33% passing pattern.
+                            </p>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <button onclick="navigate('exam')" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold shadow-lg transition flex items-center gap-2">
+                                    <i class="fa-solid fa-pen-to-square"></i> Start MCQ Exam
+                                </button>
+                                <button onclick="navigate('videos')" class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold transition flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-play"></i> Video Lectures
+                                </button>
+                                <button onclick="navigate('notes')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold transition flex items-center gap-2">
+                                    <i class="fa-solid fa-file-pdf"></i> PDF Notes
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Hero Summary Card -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 space-y-5 shadow-2xl">
+                                <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                    <div>
+                                        <p class="text-xs text-indigo-200 uppercase tracking-wider font-semibold">Live Portal Stats</p>
+                                        <h3 class="text-xl font-bold text-white mt-0.5">BSEB Session 2026-27</h3>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-xl bg-indigo-500/30 flex items-center justify-center">
+                                        <i class="fa-solid fa-book-open-reader text-indigo-200 text-xl"></i>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div class="bg-white/5 rounded-xl p-3.5 border border-white/10 text-center">
+                                        <p id="stat-video-count" class="text-2xl font-extrabold text-white">0</p>
+                                        <p class="text-[11px] text-slate-300 mt-0.5">Videos</p>
+                                    </div>
+                                    <div class="bg-white/5 rounded-xl p-3.5 border border-white/10 text-center">
+                                        <p id="stat-note-count" class="text-2xl font-extrabold text-white">0</p>
+                                        <p class="text-[11px] text-slate-300 mt-0.5">PDF Notes</p>
+                                    </div>
+                                    <div class="bg-white/5 rounded-xl p-3.5 border border-white/10 text-center">
+                                        <p id="stat-mcq-count" class="text-2xl font-extrabold text-emerald-300">0</p>
+                                        <p class="text-[11px] text-slate-300 mt-0.5">MCQ Bank</p>
+                                    </div>
+                                </div>
+                                <div class="bg-indigo-950/70 rounded-xl p-4 border border-indigo-400/20 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs font-semibold text-amber-300"><i class="fa-solid fa-key mr-1"></i> Demo Login Available</p>
+                                        <p class="text-xs text-slate-300 mt-0.5">Switch between Student & Admin</p>
+                                    </div>
+                                    <button onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs transition">
+                                        Try Login
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Subjects Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-600">BSEB Curriculum</span>
+                    <h2 class="text-3xl font-extrabold text-brand-900 mt-2">Featured Subjects (Class 9 & 10)</h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base">Click any subject to explore chapter-wise PDF Notes and MCQ Tests.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <article onclick="filterAndGo('notes', 'Science')" class="cursor-pointer group bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand-500 hover:shadow-lg transition">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-flask text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900">Science (Vigyan)</h3>
+                        <p class="text-sm text-slate-500 mt-1">Physics, Chemistry & Biology chapters with objective MCQs and diagrams.</p>
+                    </article>
+
+                    <article onclick="filterAndGo('notes', 'Mathematics')" class="cursor-pointer group bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand-500 hover:shadow-lg transition">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-square-root-variable text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900">Mathematics (Ganit)</h3>
+                        <p class="text-sm text-slate-500 mt-1">Real numbers, Trigonometry, Quadratic equations & formula sheets.</p>
+                    </article>
+
+                    <article onclick="filterAndGo('notes', 'Social Science')" class="cursor-pointer group bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand-500 hover:shadow-lg transition">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-earth-asia text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900">Social Science (Samajik Vigyan)</h3>
+                        <p class="text-sm text-slate-500 mt-1">History, Geography, Civics & Economics key dates and MCQs.</p>
+                    </article>
+
+                    <article onclick="filterAndGo('notes', 'Hindi')" class="cursor-pointer group bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand-500 hover:shadow-lg transition">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-book text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900">Hindi (Godhuli / Vyakaran)</h3>
+                        <p class="text-sm text-slate-500 mt-1">Prose, Poetry summaries, Sandhi, Samas & objective grammar questions.</p>
+                    </article>
+
+                    <article onclick="filterAndGo('notes', 'English')" class="cursor-pointer group bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand-500 hover:shadow-lg transition">
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-language text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900">English (Panorama)</h3>
+                        <p class="text-sm text-slate-500 mt-1">Grammar rules, essay writing, and prose/poetry objective sets.</p>
+                    </article>
+
+                    <article onclick="filterAndGo('notes', 'Sanskrit')" class="cursor-pointer group bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand-500 hover:shadow-lg transition">
+                        <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-scroll text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900">Sanskrit (Piyusham)</h3>
+                        <p class="text-sm text-slate-500 mt-1">Shlok meanings, Vibhakti, Pratyaya & important objective notes.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== VIEW 2: VIDEO LECTURES ========== -->
+        <section id="view-videos" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-900">Video Lectures</h1>
+                    <p class="text-sm text-slate-600 mt-1">Watch chapter-wise video classes filtered by Class 9 or Class 10.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="video-class-filter" onchange="renderVideos()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <option value="All">All Classes</option>
+                        <option value="Class 9">Class 9</option>
+                        <option value="Class 10">Class 10</option>
+                    </select>
+                    <select id="video-subject-filter" onchange="renderVideos()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        <option value="All">All Subjects</option>
+                        <option value="Science">Science</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Social Science">Social Science</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="English">English</option>
+                        <option value="Sanskrit">Sanskrit</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-lg aspect-video border border-slate-200">
+                        <iframe id="main-video-iframe" class="w-full h-full" src="" title="BSEB Video Player" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span id="current-video-class" class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">Class</span>
+                            <span id="current-video-subject" class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">Subject</span>
+                            <span id="current-video-duration" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-medium"><i class="fa-regular fa-clock mr-1"></i> Duration</span>
+                        </div>
+                        <h2 id="current-video-title" class="text-xl font-bold text-slate-900">Select a lecture</h2>
+                        <p id="current-video-desc" class="text-slate-600 text-sm mt-2 leading-relaxed"></p>
+                    </div>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+                            <h3 class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-list-ul mr-2 text-brand-600"></i>Playlist</h3>
+                            <span id="playlist-count" class="text-xs font-semibold text-slate-500">0 videos</span>
+                        </div>
+                        <div id="video-playlist" class="divide-y divide-slate-100 max-h-[500px] overflow-y-auto"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== VIEW 3: NOTES & PDFs ========== -->
+        <section id="view-notes" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="mb-6">
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-900">Notes & PDFs Repository</h1>
+                <p class="text-sm text-slate-600 mt-1">Search, filter by Class 9 or Class 10, preview notes, and download chapter PDFs.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm mb-8 flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-grow">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input id="notes-search-input" type="text" oninput="renderNotes()" placeholder="Search chapter notes or topics..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                </div>
+                <select id="notes-class-filter" onchange="renderNotes()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                    <option value="All">All Classes</option>
+                    <option value="Class 9">Class 9</option>
+                    <option value="Class 10">Class 10</option>
+                </select>
+                <select id="notes-subject-filter" onchange="renderNotes()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                    <option value="All">All Subjects</option>
+                    <option value="Science">Science</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Social Science">Social Science</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="English">English</option>
+                    <option value="Sanskrit">Sanskrit</option>
+                </select>
+            </div>
+
+            <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="notes-empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+                <i class="fa-regular fa-folder-open text-4xl text-slate-300 mb-3"></i>
+                <p class="text-slate-600 font-medium">No notes found for the selected filters.</p>
+            </div>
+        </section>
+
+        <!-- ========== VIEW 4: MCQ EXAM MODE ========== -->
+        <section id="view-exam" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <!-- Exam Setup Screen -->
+            <div id="exam-setup" class="max-w-3xl mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="text-center mb-8">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+                        <i class="fa-solid fa-pen-to-square text-2xl"></i>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-900">BSEB MCQ Exam Mode</h1>
+                    <p class="text-sm text-slate-600 mt-1">Timed objective test with instant Result Scorecard & Answer Key (33% passing criteria).</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Select Class</label>
+                        <select id="exam-class-select" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <option value="Class 10">Class 10 (Matric)</option>
+                            <option value="Class 9">Class 9</option>
+                            <option value="All">Mixed (Class 9 & 10)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Select Subject</label>
+                        <select id="exam-subject-select" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <option value="All">All Subjects (Model Set)</option>
+                            <option value="Science">Science (Vigyan)</option>
+                            <option value="Mathematics">Mathematics (Ganit)</option>
+                            <option value="Social Science">Social Science (Samajik Vigyan)</option>
+                            <option value="Hindi">Hindi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-6 text-xs text-slate-600 grid grid-cols-3 gap-3 text-center">
+                    <div>
+                        <i class="fa-regular fa-clock text-brand-600 text-base mb-1 block"></i>
+                        <strong class="text-slate-800 block">5 Minutes</strong>
+                        Countdown Timer
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-check-double text-emerald-600 text-base mb-1 block"></i>
+                        <strong class="text-slate-800 block">1 Mark Each</strong>
+                        No Negative Marking
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-award text-amber-500 text-base mb-1 block"></i>
+                        <strong class="text-slate-800 block">33% Pass</strong>
+                        BSEB Standard
+                    </div>
+                </div>
+
+                <button onclick="startExam()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play"></i> Start Timed MCQ Test
+                </button>
+            </div>
+
+            <!-- Active Exam Interface -->
+            <div id="exam-active" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Question Area -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span id="exam-active-badge" class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">Class 10 • Science</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-bold text-sm">
+                            <i class="fa-regular fa-clock"></i>
+                            <span id="exam-timer">05:00</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                        <p id="exam-question-number" class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-2">Question 1 of 10</p>
+                        <h2 id="exam-question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-6">Question text...</h2>
+                        <div id="exam-options-container" class="space-y-3"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <button onclick="prevQuestion()" id="btn-prev-q" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i> Previous
+                        </button>
+                        <button onclick="nextQuestion()" id="btn-next-q" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">
+                            Next <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question Palette Sidebar -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-900 text-sm mb-3">Question Palette</h3>
+                        <div id="exam-palette" class="grid grid-cols-5 gap-2 mb-4"></div>
+                        <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 border-t border-slate-100 pt-3 mb-4">
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Answered</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Unanswered</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded ring-2 ring-brand-600 bg-white inline-block"></span> Current</span>
+                        </div>
+                        <button onclick="openSubmitConfirmModal()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                            <i class="fa-solid fa-paper-plane mr-1.5"></i> Submit Exam
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Scorecard View -->
+            <div id="exam-result" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">BSEB Official Style Scorecard</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-900 mt-1" id="res-title">Exam Result Summary</h2>
+                            <p class="text-xs text-slate-500 mt-1" id="res-meta"></p>
+                        </div>
+                        <div id="res-status-badge" class="px-5 py-2.5 rounded-2xl font-extrabold text-lg text-center">PASS</div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-center">
+                            <p class="text-xs text-slate-500 font-semibold">Score</p>
+                            <p id="res-score" class="text-2xl font-extrabold text-brand-900 mt-1">0 / 0</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-center">
+                            <p class="text-xs text-slate-500 font-semibold">Percentage</p>
+                            <p id="res-percent" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-center">
+                            <p class="text-xs text-slate-500 font-semibold">Accuracy</p>
+                            <p id="res-accuracy" class="text-2xl font-extrabold text-indigo-600 mt-1">0%</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-center">
+                            <p class="text-xs text-slate-500 font-semibold">Time Taken</p>
+                            <p id="res-time" class="text-2xl font-extrabold text-slate-800 mt-1">00:00</p>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown Bar -->
+                    <div class="mb-6">
+                        <div class="flex justify-between text-xs font-semibold mb-2">
+                            <span class="text-emerald-600" id="res-correct-label">Correct: 0</span>
+                            <span class="text-rose-600" id="res-wrong-label">Wrong: 0</span>
+                            <span class="text-slate-500" id="res-skip-label">Unattempted: 0</span>
+                        </div>
+                        <div class="w-full h-4 rounded-full bg-slate-200 overflow-hidden flex">
+                            <div id="bar-correct" class="bg-emerald-500 h-full transition-all" style="width: 0%"></div>
+                            <div id="bar-wrong" class="bg-rose-500 h-full transition-all" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="no-print flex flex-wrap gap-3">
+                        <button onclick="resetToExamSetup()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Retake / New Exam
+                        </button>
+                        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition">
+                            <i class="fa-solid fa-print mr-1.5"></i> Print Scorecard
+                        </button>
+                        <button onclick="navigate('history')" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+                            <i class="fa-solid fa-clock-rotate-left mr-1.5"></i> View Result History
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Answer Key Review -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4"><i class="fa-solid fa-key text-amber-500 mr-2"></i>Detailed Answer Key Review</h3>
+                    <div id="res-answer-key" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== VIEW 5: RESULT HISTORY ========== -->
+        <section id="view-history" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-900">Result History</h1>
+                    <p class="text-sm text-slate-600 mt-1">All your past MCQ exam attempts saved securely in your browser.</p>
+                </div>
+                <button onclick="clearHistory()" class="px-4 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition self-start">
+                    <i class="fa-solid fa-trash mr-1"></i> Clear History
+                </button>
+            </div>
+            <div id="history-container" class="space-y-4"></div>
+            <div id="history-empty" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+                <i class="fa-solid fa-clipboard-list text-4xl text-slate-300 mb-3"></i>
+                <p class="text-slate-600 font-medium">No exam attempts yet. Take an MCQ test to see your scorecard here!</p>
+                <button onclick="navigate('exam')" class="mt-4 px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition">Start First Exam</button>
+            </div>
+        </section>
+
+        <!-- ========== VIEW 6: ADMIN PANEL & HANDOVER ========== -->
+        <section id="view-admin" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div id="admin-locked-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-8 text-center">
+                <i class="fa-solid fa-lock text-3xl text-amber-500 mb-3"></i>
+                <h2 class="text-xl font-bold text-slate-900">Admin Access Required</h2>
+                <p class="text-sm text-slate-600 mt-1 mb-4">Log in as Admin / Teacher to add new Videos, Notes, and MCQ Questions.</p>
+                <button onclick="openAuthModal('login')" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition">Login as Admin</button>
+            </div>
+
+            <div id="admin-dashboard-content">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-1">
+                            <i class="fa-solid fa-shield-halved"></i> Admin / Teacher Panel
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-900">Manage Content & Client Handover</h1>
+                    </div>
+                    <div class="inline-flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm">
+                        <button onclick="switchAdminTab('content')" id="tab-btn-content" class="px-4 py-2 rounded-lg text-sm font-semibold transition bg-brand-600 text-white">Manage Content</button>
+                        <button onclick="switchAdminTab('handover')" id="tab-btn-handover" class="px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:bg-slate-50">SEO & Handover</button>
+                    </div>
+                </div>
+
+                <!-- Admin Content Tab -->
+                <div id="admin-tab-content" class="space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Add Video Form -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                            <h2 class="text-lg font-bold text-slate-900 mb-4"><i class="fa-solid fa-video text-brand-600 mr-2"></i>Add Video Lecture</h2>
+                            <form onsubmit="handleAddVideo(event)" class="space-y-3">
+                                <input type="text" id="vid-title" required placeholder="Lecture Title" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <select id="vid-class" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                        <option value="Class 10">Class 10</option>
+                                        <option value="Class 9">Class 9</option>
+                                    </select>
+                                    <select id="vid-subject" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                        <option value="Science">Science</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Social Science">Social Science</option>
+                                        <option value="Hindi">Hindi</option>
+                                        <option value="English">English</option>
+                                        <option value="Sanskrit">Sanskrit</option>
+                                    </select>
+                                </div>
+                                <input type="url" id="vid-url" required placeholder="YouTube URL or Embed Link" value="https://www.youtube.com/embed/kKKM8Y-u7ds" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                <textarea id="vid-desc" required rows="2" placeholder="Lesson Description" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">Publish Video</button>
+                            </form>
+                        </div>
+
+                        <!-- Add Note Form -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                            <h2 class="text-lg font-bold text-slate-900 mb-4"><i class="fa-solid fa-file-pdf text-emerald-600 mr-2"></i>Add Study Note / PDF</h2>
+                            <form onsubmit="handleAddNote(event)" class="space-y-3">
+                                <input type="text" id="note-title" required placeholder="Chapter Title" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <select id="note-class" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                        <option value="Class 10">Class 10</option>
+                                        <option value="Class 9">Class 9</option>
+                                    </select>
+                                    <select id="note-subject" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                        <option value="Science">Science</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Social Science">Social Science</option>
+                                        <option value="Hindi">Hindi</option>
+                                        <option value="English">English</option>
+                                        <option value="Sanskrit">Sanskrit</option>
+                                    </select>
+                                </div>
+                                <textarea id="note-summary" required rows="4" placeholder="Note content, key formulas & summary..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">Publish Note</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Add New MCQ Question Form -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                        <h2 class="text-lg font-bold text-slate-900 mb-4"><i class="fa-solid fa-circle-question text-indigo-600 mr-2"></i>Add New MCQ Question (Exam Bank)</h2>
+                        <form onsubmit="handleAddMcq(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <select id="mcq-class" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                    <option value="Class 10">Class 10</option>
+                                    <option value="Class 9">Class 9</option>
+                                </select>
+                                <select id="mcq-subject" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                    <option value="Science">Science</option>
+                                    <option value="Mathematics">Mathematics</option>
+                                    <option value="Social Science">Social Science</option>
+                                    <option value="Hindi">Hindi</option>
+                                </select>
+                                <select id="mcq-answer" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                    <option value="0">Correct: Option A</option>
+                                    <option value="1">Correct: Option B</option>
+                                    <option value="2">Correct: Option C</option>
+                                    <option value="3">Correct: Option D</option>
+                                </select>
+                            </div>
+                            <input type="text" id="mcq-question" required placeholder="Enter MCQ Question text (Hindi or English)..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="text" id="mcq-opt-0" required placeholder="Option A" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                <input type="text" id="mcq-opt-1" required placeholder="Option B" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                <input type="text" id="mcq-opt-2" required placeholder="Option C" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                <input type="text" id="mcq-opt-3" required placeholder="Option D" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <input type="text" id="mcq-explanation" required placeholder="Short explanation for Answer Key Review..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
+                                <i class="fa-solid fa-plus mr-1.5"></i> Save MCQ to Exam Bank
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Admin Handover Tab -->
+                <div id="admin-tab-handover" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                        <h2 class="text-lg font-bold text-slate-900 mb-2"><i class="fa-brands fa-google text-brand-600 mr-2"></i>SEO & Google Indexing Checklist</h2>
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100 text-sm"><strong>1. Meta Tags & Title:</strong> Configured for BSEB Class 9 & 10 keywords.</div>
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100 text-sm"><strong>2. Public Pages:</strong> Home, Subject overview & Sample Notes are crawlable.</div>
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-100 text-sm"><strong>3. Search Console:</strong> Verify domain via DNS TXT record & submit <code class="font-bold">sitemap.xml</code>.</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                        <h2 class="text-lg font-bold text-slate-900 mb-2"><i class="fa-solid fa-handshake text-amber-500 mr-2"></i>Client Ownership Transfer</h2>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 text-sm"><input type="checkbox" class="mt-1"> Transfer Domain on Hostinger/Namecheap</label>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 text-sm"><input type="checkbox" class="mt-1"> Transfer GitHub Repository & Vercel/Netlify Project</label>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 text-sm"><input type="checkbox" class="mt-1"> Add client Gmail as Owner in Firebase Auth & Firestore</label>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 text-sm"><input type="checkbox" class="mt-1"> Transfer Google Search Console Ownership</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-brand-900 text-slate-300 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row justify-between items-center text-xs gap-3">
+            <p>&copy; 2026 Bihar Board Study Hub (BSEB Class 9 & 10). All rights reserved.</p>
+            <div class="flex gap-4">
+                <button onclick="navigate('videos')" class="hover:text-white">Video Lectures</button>
+                <button onclick="navigate('notes')" class="hover:text-white">PDF Notes</button>
+                <button onclick="navigate('exam')" class="hover:text-white">MCQ Exam Mode</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== AUTH MODAL ==================== -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden fade-in">
+            <div class="px-6 py-4 bg-brand-900 text-white flex items-center justify-between">
+                <h3 class="text-lg font-bold">Login to Study Hub</h3>
+                <button onclick="closeAuthModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" onclick="selectAuthRole('student')" id="role-btn-student" class="p-3 rounded-xl border-2 border-brand-600 bg-brand-50 text-left">
+                        <i class="fa-solid fa-user-graduate text-brand-600 mb-1 block text-lg"></i>
+                        <span class="block text-sm font-bold">Student</span>
+                        <span class="block text-[11px] text-slate-500">Videos, Notes & Exams</span>
+                    </button>
+                    <button type="button" onclick="selectAuthRole('admin')" id="role-btn-admin" class="p-3 rounded-xl border-2 border-slate-200 bg-white text-left">
+                        <i class="fa-solid fa-shield-halved text-amber-500 mb-1 block text-lg"></i>
+                        <span class="block text-sm font-bold">Admin / Teacher</span>
+                        <span class="block text-[11px] text-slate-500">Add MCQs & Content</span>
+                    </button>
+                </div>
+                <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
+                    <input type="text" id="auth-name" value="Rahul Kumar" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input type="email" id="auth-email" value="student@bseb.in" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm">Continue</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTE PREVIEW MODAL ==================== -->
+    <div id="note-preview-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden fade-in flex flex-col max-h-[90vh]">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div>
+                    <h3 id="preview-note-title" class="font-bold text-slate-900 text-base">Note Title</h3>
+                    <p id="preview-note-meta" class="text-xs text-slate-500"></p>
+                </div>
+                <button onclick="closeNotePreview()" class="w-8 h-8 rounded-lg hover:bg-slate-200 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                    <p id="preview-note-summary" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex justify-end gap-2">
+                <button onclick="closeNotePreview()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200">Close</button>
+                <button onclick="showToast('PDF download started (simulated)!', 'success')" class="px-5 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white"><i class="fa-solid fa-download mr-1"></i> Download PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SUBMIT EXAM CONFIRMATION MODAL (No confirm()) ==================== -->
+    <div id="submit-confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center fade-in">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-circle-question text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Submit Exam?</h3>
+            <p id="submit-confirm-text" class="text-sm text-slate-600 mt-1 mb-5">Are you sure you want to submit your answers?</p>
+            <div class="flex gap-3">
+                <button onclick="closeSubmitConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">Cancel</button>
+                <button onclick="submitExam()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Yes, Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // ---------- DEFAULT BSEB DATA ----------
+        const DEFAULT_VIDEOS = [
+            { id: 'v1', title: 'Prakash ka Paravartan & Apvartan (Reflection of Light)', classLevel: 'Class 10', subject: 'Science', duration: '42 min', url: 'https://www.youtube.com/embed/kKKM8Y-u7ds', description: 'Complete Class 10 Physics chapter covering concave/convex mirrors and mirror formula.' },
+            { id: 'v2', title: 'Trikonmiti (Trigonometry) One-Shot Revision', classLevel: 'Class 10', subject: 'Mathematics', duration: '50 min', url: 'https://www.youtube.com/embed/rfG8ce4nNh0', description: 'Important Bihar Board Matric objective formulas and identity proofs.' },
+            { id: 'v3', title: 'Gati (Motion) & Newton ke Niyam', classLevel: 'Class 9', subject: 'Science', duration: '38 min', url: 'https://www.youtube.com/embed/bka20Q9TN6M', description: 'Distance, displacement, velocity, and equations of motion for Class 9 students.' }
+        ];
+
+        const DEFAULT_NOTES = [
+            { id: 'n1', title: 'Prakash ka Paravartan - Short Notes & Formula', classLevel: 'Class 10', subject: 'Science', summary: '• Mirror Formula: 1/v + 1/u = 1/f\n• Magnification (m) = -v/u = h₂/h₁\n• Concave mirror is used in headlights and dentist mirrors.' },
+            { id: 'n2', title: 'Trikonmiti (Trigonometry) Cheat Sheet', classLevel: 'Class 10', subject: 'Mathematics', summary: '• sin²θ + cos²θ = 1\n• sec²θ - tan²θ = 1\n• cosec²θ - cot²θ = 1\n• Includes standard angle value table (0° to 90°).' },
+            { id: 'n3', title: 'Europe me Rashtravad (History Ch-1)', classLevel: 'Class 10', subject: 'Social Science', summary: '• French Revolution: 1789\n• Congress of Vienna: 1815 (Metternich)\n• Unification of Italy: Mazzini, Garibaldi, Cavour.' },
+            { id: 'n4', title: 'Hindi Vyakaran: Sandhi aur Samas Notes', classLevel: 'Class 9', subject: 'Hindi', summary: '• Swar Sandhi ke 5 bhed: Dirgha, Guna, Vriddhi, Yan, Ayadi.\n• Samas ke 6 bhed with board exam examples.' }
+        ];
+
+        const DEFAULT_MCQS = [
+            {
+                id: 'm1', classLevel: 'Class 10', subject: 'Science',
+                question: 'अवतल दर्पण (Concave Mirror) की फोकस दूरी (Focal length) होती है:',
+                options: ['धनात्मक (Positive)', 'ऋणात्मक (Negative)', 'शून्य (Zero)', 'अनंत (Infinite)'],
+                answer: 1,
+                explanation: 'चिह्न परिपाटी के अनुसार अवतल दर्पण की फोकस दूरी हमेशा ऋणात्मक (-) होती है।'
+            },
+            {
+                id: 'm2', classLevel: 'Class 10', subject: 'Science',
+                question: 'विद्युत धारा (Electric Current) का SI मात्रक क्या होता है?',
+                options: ['वोल्ट (Volt)', 'ओम (Ohm)', 'ऐम्पियर (Ampere)', 'वाट (Watt)'],
+                answer: 2,
+                explanation: 'विद्युत धारा का SI मात्रक ऐम्पियर (A) होता है।'
+            },
+            {
+                id: 'm3', classLevel: 'Class 10', subject: 'Mathematics',
+                question: 'sin²θ + cos²θ का मान कितना होता है?',
+                options: ['0', '1', '-1', '2'],
+                answer: 1,
+                explanation: 'त्रिकोणमितीय सर्वसमिका के अनुसार sin²θ + cos²θ = 1 होता है।'
+            },
+            {
+                id: 'm4', classLevel: 'Class 10', subject: 'Social Science',
+                question: 'वियना कांग्रेस (Congress of Vienna) कब हुआ था?',
+                options: ['1815 ई.', '1818 ई.', '1820 ई.', '1848 ई.'],
+                answer: 0,
+                explanation: 'नेपोलियन के पतन के बाद 1815 ई. में मेटरनिख की अध्यक्षता में वियना कांग्रेस हुआ था।'
+            },
+            {
+                id: 'm5', classLevel: 'Class 9', subject: 'Science',
+                question: 'वेग (Velocity) का SI मात्रक क्या है?',
+                options: ['m/s', 'm/s²', 'kg·m/s', 'N'],
+                answer: 0,
+                explanation: 'वेग = विस्थापन / समय, इसलिए इसका SI मात्रक मीटर/सेकंड (m/s) है।'
+            },
+            {
+                id: 'm6', classLevel: 'Class 9', subject: 'Hindi',
+                question: 'संधि के मुख्य रूप से कितने भेद होते हैं?',
+                options: ['2', '3', '4', '5'],
+                answer: 1,
+                explanation: 'संधि के तीन मुख्य भेद होते हैं: स्वर संधि, व्यंजन संधि और विसर्ग संधि।'
+            }
+        ];
+
+        // ---------- STATE ----------
+        let videos = [], notes = [], mcqs = [], examHistory = [], currentUser = null;
+        let selectedAuthRole = 'student';
+        let activeVideoId = null;
+
+        // Exam runtime state
+        let activeExamQuestions = [];
+        let examAnswers = {}; // { questionIndex: optionIndex }
+        let currentQIndex = 0;
+        let examTimerInterval = null;
+        let examSecondsLeft = 300;
+        let examTotalSeconds = 300;
+
+        function loadState() {
+            try {
+                videos = JSON.parse(localStorage.getItem('bseb_videos')) || [...DEFAULT_VIDEOS];
+                notes = JSON.parse(localStorage.getItem('bseb_notes')) || [...DEFAULT_NOTES];
+                mcqs = JSON.parse(localStorage.getItem('bseb_mcqs')) || [...DEFAULT_MCQS];
+                examHistory = JSON.parse(localStorage.getItem('bseb_history')) || [];
+                currentUser = JSON.parse(localStorage.getItem('bseb_user')) || null;
+            } catch (e) {
+                videos = [...DEFAULT_VIDEOS]; notes = [...DEFAULT_NOTES]; mcqs = [...DEFAULT_MCQS]; examHistory = [];
+            }
+            if (videos.length > 0 && !activeVideoId) activeVideoId = videos[0].id;
+        }
+
+        function saveState() {
+            localStorage.setItem('bseb_videos', JSON.stringify(videos));
+            localStorage.setItem('bseb_notes', JSON.stringify(notes));
+            localStorage.setItem('bseb_mcqs', JSON.stringify(mcqs));
+            localStorage.setItem('bseb_history', JSON.stringify(examHistory));
+            if (currentUser) localStorage.setItem('bseb_user', JSON.stringify(currentUser));
+            else localStorage.removeItem('bseb_user');
+        }
+
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container');
+            const colors = { success: 'bg-emerald-600 text-white', info: 'bg-brand-900 text-white', error: 'bg-rose-600 text-white' };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium fade-in ${colors[type] || colors.info}`;
+            el.textContent = msg;
+            c.appendChild(el);
+            setTimeout(() => { el.remove(); }, 3000);
+        }
+
+        // ---------- NAVIGATION ----------
+        function navigate(view) {
+            ['home', 'videos', 'notes', 'exam', 'history', 'admin'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.id === 'nav-admin-btn') return;
+                btn.className = btn.dataset.nav === view
+                    ? 'nav-btn px-3 py-2 rounded-lg text-sm font-semibold bg-brand-50 text-brand-700 transition'
+                    : 'nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition';
+            });
+            if (view === 'home') renderHomeStats();
+            if (view === 'videos') renderVideos();
+            if (view === 'notes') renderNotes();
+            if (view === 'history') renderHistory();
+            if (view === 'admin') updateAdminAccessView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterAndGo(view
